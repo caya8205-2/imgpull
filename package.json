@@ -1,6 +1,6 @@
 {
   "name": "imgpull",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "CLI tool to download images directly from URLs and auto-convert from webp (or any format) to png/jpg/etc., without third-party downloader sites or ImageMagick.",
   "type": "module",
   "bin": {

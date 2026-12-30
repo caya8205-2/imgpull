@@ -59,6 +59,16 @@ export function uniquePath(dir, name, ext) {
   return candidate;
 }
 
+export function assertImageResponse(url, contentType) {
+  if (contentType?.split(';')[0].trim().toLowerCase() === 'text/html') {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    if (host.endsWith('tiktok.com')) {
+      throw new Error('TikTok post URLs are web pages, not direct image URLs.');
+    }
+    throw new Error(`Expected an image response but ${host} returned HTML.`);
+  }
+}
+
 export async function downloadBuffer(url) {
   const res = await fetch(url, {
     headers: {
@@ -71,6 +81,7 @@ export async function downloadBuffer(url) {
     throw new Error(`HTTP ${res.status} ${res.statusText}`);
   }
   const contentType = res.headers.get('content-type');
+  assertImageResponse(url, contentType);
   const arrayBuffer = await res.arrayBuffer();
   return { buffer: Buffer.from(arrayBuffer), contentType };
 }

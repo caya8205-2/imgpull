@@ -123,6 +123,9 @@ export async function runCli(argv) {
       if (cookieFile) {
         try {
           resolvedCookies = parseNetscapeCookies(cookieFile);
+          if (!resolvedCookies) {
+            log('WARN', c.yellow, `No Instagram cookies found in ${cookieFile}.`);
+          }
         } catch (err) {
           log('WARN', c.yellow, `Failed to read cookie file (${cookieFile}): ${err.message}`);
         }
